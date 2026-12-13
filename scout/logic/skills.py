@@ -13,6 +13,12 @@ ALIASES = {
     "golang": "go", "restful apis": "rest apis", "rest api": "rest apis",
 }
 
+# These describe a job area, not something a job description can usefully ask for.
+TOO_GENERIC = {
+    "analysis", "analytics", "data", "data analysis", "data analytics",
+    "business intelligence", "reporting", "application development", "software development",
+}
+
 
 def normalise(skill: str) -> str:
     name = " ".join(skill.lower().split()).strip(" .,;:")
@@ -20,12 +26,15 @@ def normalise(skill: str) -> str:
 
 
 def skill_stats(per_posting: list[list[str]], top: int = 10) -> dict:
-    counts = Counter()
+    counts, with_skills = Counter(), 0
     for skills in per_posting:
-        counts.update({normalise(s) for s in skills if s.strip()})  # set: once per posting
+        found = {normalise(s) for s in skills if s.strip()} - TOO_GENERIC  # once per posting
+        with_skills += bool(found)
+        counts.update(found)
     total = len(per_posting)
     ranked = sorted(counts.items(), key=lambda item: (-item[1], item[0]))[:top]
     return {
         "postings_analysed": total,
+        "postings_with_skills": with_skills,
         "top": [{"skill": s, "count": c, "pct": round(100 * c / total)} for s, c in ranked],
     }

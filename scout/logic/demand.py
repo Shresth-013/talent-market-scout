@@ -10,6 +10,13 @@ def _age_days(created: str, now: datetime) -> int | None:
         return None
 
 
+def estimate_openings(api_total: int, unique: int, relevant: int) -> int:
+    """Scale the API's total by the share of fetched postings that were relevant."""
+    if not unique:
+        return relevant
+    return max(relevant, round(api_total * relevant / unique))
+
+
 def demand_stats(postings: list[dict], now: datetime | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
     ages = [a for p in postings if (a := _age_days(p.get("created", ""), now)) is not None]
@@ -31,6 +38,7 @@ def demand_stats(postings: list[dict], now: datetime | None = None) -> dict:
 def hiring_outlook(demand: dict) -> dict:
     """The first matching rule wins. These signals measure demand, not candidate supply."""
     n = demand["relevant"]
+    volume = demand.get("estimated_openings", n)
     older, recent = demand["older_30_days_pct"], demand["last_14_days_pct"]
     top5 = demand["top5_share_pct"]
 
@@ -40,16 +48,16 @@ def hiring_outlook(demand: dict) -> dict:
         return {"label": "Hard to fill", "signals": [f"only {n} relevant postings (niche)"]}
     if older >= 40:
         return {"label": "Hard to fill", "signals": [f"{older}% of postings open over 30 days"]}
-    if n >= 50 and (top5 < 40 or recent >= 50):
+    if volume >= 100 and (top5 < 40 or recent >= 50):
         return {
             "label": "Competitive",
             "signals": [
-                f"{n} relevant postings",
+                f"about {volume} estimated openings",
                 f"top 5 employers hold {top5}%",
                 f"{recent}% posted in the last 14 days",
             ],
         }
     return {
         "label": "Favourable",
-        "signals": [f"{n} relevant postings", f"{recent}% posted in the last 14 days"],
+        "signals": [f"about {volume} estimated openings", f"{recent}% posted in the last 14 days"],
     }

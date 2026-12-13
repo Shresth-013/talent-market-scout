@@ -4,7 +4,7 @@ from langgraph.types import Send
 from scout.config import settings
 from scout.llm import structured
 from scout.logic.confidence import demand_confidence, salary_confidence, skills_confidence
-from scout.logic.demand import demand_stats, hiring_outlook
+from scout.logic.demand import demand_stats, estimate_openings, hiring_outlook
 from scout.logic.salary import salary_stats
 from scout.logic.skills import skill_stats
 from scout.nodes.search import route_after_filter
@@ -46,7 +46,12 @@ def compute_stats(state: ScoutState) -> dict:
     """Every number in the brief comes from here."""
     postings = state.get("postings", [])
     broadened = state.get("retry_count", 0) > 0
+    api_total = state.get("api_total_count", 0)
+    history = state.get("search_history", [])
+    unique = history[-1]["unique"] if history else len(postings)
+
     demand = demand_stats(postings)
+    demand["estimated_openings"] = estimate_openings(api_total, unique, len(postings))
     salary = salary_stats(postings, state["country"], state.get("currency", ""))
     per_posting = [s for batch in state.get("batch_results", []) for s in batch["skills"]]
     skills = skill_stats(per_posting)
@@ -56,13 +61,13 @@ def compute_stats(state: ScoutState) -> dict:
         "demand": demand,
         "salary": salary,
         "skills": skills,
-        "api_total_count": state.get("api_total_count", 0),
+        "api_total_count": api_total,
         "searched_location": state["plan"]["location"] or "whole country",
         "broadened": broadened,
         "confidence": {
             "demand": demand_confidence(demand["relevant"], broadened),
             "salary": salary_confidence(salary["n"], salary["disclosed_pct"], broadened),
-            "skills": skills_confidence(skills["postings_analysed"], top_pct, broadened),
+            "skills": skills_confidence(skills["postings_with_skills"], top_pct, broadened),
         },
         "outlook": hiring_outlook(demand),
     }
