@@ -22,6 +22,7 @@ class ScoutState(TypedDict, total=False):
     plan: dict
     raw_postings: list[dict]                     # latest fetch, before cleaning
     postings: list[dict]                         # unique, relevant, kept across retries
+    rejected_ids: list[str]                      # judged irrelevant, never re-checked
     api_total_count: int
     retry_count: int
     search_history: Annotated[list[dict], operator.add]

@@ -41,3 +41,15 @@ class SearchPlan(BaseModel):
     location: str = Field(default="", description="Empty means the whole country")
     max_days_old: int = Field(default=45, ge=7, le=90)
     target_count: int = Field(default=100, ge=20, le=300)
+
+
+class RelevanceResult(BaseModel):
+    """Which postings in a numbered list are not the requested job."""
+
+    irrelevant: list[int] = Field(default_factory=list, description="Numbers to remove")
+
+
+class MoreTitles(BaseModel):
+    """Extra job titles for a broader search."""
+
+    title_variants: list[str] = Field(default_factory=list, max_length=3)
