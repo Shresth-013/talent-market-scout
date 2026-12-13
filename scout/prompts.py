@@ -30,3 +30,24 @@ Parsed so far: role={role!r}, location={location!r}, country={country!r}, remote
 Clarifications:
 {qa}
 """
+
+PLAN = """Draft a job search plan for this role.
+Give 2 to 4 title variants that employers really use for the SAME job. Do not drift into
+neighbouring professions. Include the seniority in a title only if it was requested.
+Use max_days_old 45 and target_count 100 unless the role is clearly rare.
+
+Role: {role}
+Seniority: {seniority}
+Location: {location}
+Country code: {country}
+"""
+
+FETCH = """Collect job postings for this search plan by calling the search_jobs tool.
+Call it once for each title variant, all in this reply.
+Choose pages (50 results per page) so the total is about {target_count} postings.
+
+Title variants: {titles}
+country: {country}
+where: {location!r}
+max_days_old: {max_days_old}
+"""
