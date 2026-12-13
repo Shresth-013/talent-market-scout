@@ -28,10 +28,30 @@ def _model_queries(plan: dict, country: str) -> list[dict]:
     return [c["args"] for c in message.tool_calls if c["name"] == search_jobs.name]
 
 
+def _build_queries(plan: dict, calls: list[dict]) -> tuple[list[dict], list[str]]:
+    """Every approved title is searched. The model sets page counts and may add titles."""
+    max_pages = min(math.ceil(plan["target_count"] / PAGE_SIZE), MAX_PAGES)
+    proposed = {}
+    for args in calls:
+        what = str(args.get("what", "")).strip()
+        if what:
+            pages = int(args.get("pages") or 1)
+            proposed[what.lower()] = {"what": what, "pages": min(max(pages, 1), max_pages)}
+
+    skipped = [t for t in plan["title_variants"] if t.lower() not in proposed]
+    queries = {
+        t.lower(): proposed.get(t.lower(), {"what": t, "pages": 1}) for t in plan["title_variants"]
+    }
+    for key, query in proposed.items():
+        queries.setdefault(key, query)
+
+    notes = [f"Added planned titles the model did not search: {skipped}."] if skipped else []
+    return list(queries.values())[:MAX_CALLS], notes
+
+
 def fetch(state: ScoutState) -> dict:
     plan, country = state["plan"], state["country"]
-    max_pages = min(math.ceil(plan["target_count"] / PAGE_SIZE), MAX_PAGES)
-    notes, errors = [], []
+    errors = []
 
     try:
         calls = _model_queries(plan, country)
@@ -39,19 +59,8 @@ def fetch(state: ScoutState) -> dict:
         calls = []
         errors.append(f"Model unavailable for tool calling ({type(exc).__name__}).")
 
-    # The model picks titles and page counts. Code fixes everything the user approved.
-    queries = {}
-    for args in calls:
-        what = str(args.get("what", "")).strip()
-        if what:
-            pages = int(args.get("pages") or 1)
-            queries[what.lower()] = {"what": what, "pages": min(max(pages, 1), max_pages)}
-
-    if not queries:
-        notes.append("Searched the planned titles directly (no usable tool call from the model).")
-        queries = {t.lower(): {"what": t, "pages": 1} for t in plan["title_variants"]}
-
-    raw, total, executed = [], 0, list(queries.values())[:MAX_CALLS]
+    executed, notes = _build_queries(plan, calls)
+    raw, total = [], 0
     for query in executed:
         result = search_jobs.invoke(
             {
