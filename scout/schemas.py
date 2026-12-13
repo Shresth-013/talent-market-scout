@@ -53,3 +53,16 @@ class MoreTitles(BaseModel):
     """Extra job titles for a broader search."""
 
     title_variants: list[str] = Field(default_factory=list, max_length=3)
+
+
+class PostingSkills(BaseModel):
+    """Skills named in one posting."""
+
+    index: int = Field(description="The posting's number in the list")
+    skills: list[str] = Field(default_factory=list)
+
+
+class SkillBatch(BaseModel):
+    """Skills for every posting in a batch."""
+
+    items: list[PostingSkills] = Field(default_factory=list)

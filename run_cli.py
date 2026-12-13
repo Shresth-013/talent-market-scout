@@ -1,4 +1,5 @@
 """Run the agent in the terminal: python run_cli.py "Engineer, Texas" [--auto]"""
+import json
 import sys
 import uuid
 
@@ -38,7 +39,8 @@ def main() -> None:
     request = " ".join(a for a in args if a != "--auto") or input("Hiring request: ")
 
     graph = build_graph()
-    config = {"configurable": {"thread_id": str(uuid.uuid4())}}
+    # max_concurrency keeps parallel batches within the free-tier rate limit.
+    config = {"configurable": {"thread_id": str(uuid.uuid4())}, "max_concurrency": 3}
     result = graph.invoke({"raw_request": request}, config)
 
     while "__interrupt__" in result:
@@ -49,12 +51,10 @@ def main() -> None:
             reply = ask_plan_changes(payload, auto)
         result = graph.invoke(Command(resume=reply), config)
 
-    print(f"\nUnique postings: {len(result.get('postings', []))}")
-    print(f"Total matches reported by API: {result.get('api_total_count', 0)}")
     for attempt in result.get("search_history", []):
         print(f"Search attempt: {attempt}")
-    for p in result.get("postings", [])[:5]:
-        print(f"  - {p['title']} | {p['company']} | {p['location']}")
+    print(f"Skill batches: {len(result.get('batch_results', []))}")
+    print(json.dumps(result.get("stats", {}), indent=2))
     for note in result.get("run_notes", []):
         print(f"Note: {note}")
     for error in result.get("errors", []):
