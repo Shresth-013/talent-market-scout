@@ -1,11 +1,11 @@
-"""Run the agent in the terminal: python run_cli.py "Engineer, Texas" [--auto]"""
-import json
+"""Run the agent: python run_cli.py "Engineer, Texas" [--auto] [--save=samples/name]"""
 import sys
 import uuid
 
 from langgraph.types import Command
 
 from scout.graph import build_graph
+from scout.render import save_run, to_markdown
 
 
 def ask_clarification(payload: dict) -> list[str]:
@@ -36,7 +36,8 @@ def ask_plan_changes(payload: dict, auto: bool) -> dict:
 def main() -> None:
     args = sys.argv[1:]
     auto = "--auto" in args
-    request = " ".join(a for a in args if a != "--auto") or input("Hiring request: ")
+    folder = next((a.split("=", 1)[1] for a in args if a.startswith("--save=")), "")
+    request = " ".join(a for a in args if not a.startswith("--")) or input("Hiring request: ")
 
     graph = build_graph()
     # max_concurrency keeps parallel batches within the free-tier rate limit.
@@ -51,14 +52,14 @@ def main() -> None:
             reply = ask_plan_changes(payload, auto)
         result = graph.invoke(Command(resume=reply), config)
 
-    for attempt in result.get("search_history", []):
-        print(f"Search attempt: {attempt}")
-    print(f"Skill batches: {len(result.get('batch_results', []))}")
-    print(json.dumps(result.get("stats", {}), indent=2))
-    for note in result.get("run_notes", []):
-        print(f"Note: {note}")
-    for error in result.get("errors", []):
-        print(f"Error: {error}")
+    if not result.get("brief"):
+        for error in result.get("errors", []):
+            print(f"Error: {error}")
+        return
+
+    print("\n" + to_markdown(result))
+    if folder:
+        print(f"Saved to {save_run(result, folder)}")
 
 
 if __name__ == "__main__":

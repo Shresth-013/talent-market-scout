@@ -1,0 +1,200 @@
+{
+  "summary": "The talent market for this role in Bangalore features about 126 estimated openings with a competitive outlook. Top employers include Eurofins GSC IT DC, Smiths Detection, Target, HyrHub, and Rentomojo.",
+  "insights": [
+    {
+      "dimension": "demand",
+      "finding": "There are 50 relevant postings analyzed, with 58% posted in the last 14 days and 16% older than 30 days. The top 5 employers hold a 20% share of openings.",
+      "confidence": "High",
+      "n_postings": 50,
+      "evidence": [
+        "https://www.adzuna.in/details/6002220974?utm_medium=api&utm_source=d455d5a2",
+        "https://www.adzuna.in/details/6001461608?utm_medium=api&utm_source=d455d5a2",
+        "https://www.adzuna.in/details/6001429083?utm_medium=api&utm_source=d455d5a2"
+      ]
+    },
+    {
+      "dimension": "salary",
+      "finding": "Based on a sample of 7 disclosures in INR per annual period, the p25 is 1000000, median is 1100000, and p75 is 1525000, with 14% disclosed.",
+      "confidence": "Low",
+      "n_postings": 7,
+      "evidence": [
+        "https://www.adzuna.in/details/5955041425?utm_medium=api&utm_source=d455d5a2",
+        "https://www.adzuna.in/details/5987233012?utm_medium=api&utm_source=d455d5a2",
+        "https://www.adzuna.in/details/5997996462?utm_medium=api&utm_source=d455d5a2"
+      ]
+    },
+    {
+      "dimension": "skills",
+      "finding": "From shortened job descriptions, indicative top skills include sql (12%), ai (4%), data science (4%), power bi (4%), and python (4%).",
+      "confidence": "Low",
+      "n_postings": 19,
+      "evidence": [
+        "https://www.adzuna.in/details/5955041425?utm_medium=api&utm_source=d455d5a2",
+        "https://www.adzuna.in/details/5983734064?utm_medium=api&utm_source=d455d5a2",
+        "https://www.adzuna.in/details/6000805227?utm_medium=api&utm_source=d455d5a2"
+      ]
+    }
+  ],
+  "recommendations": {
+    "job_title": "Customer Success Manager",
+    "salary_band": "INR 1,000,000 to 1,525,000 per year (median 1,100,000, n=7)",
+    "top_skills": [
+      "sql",
+      "ai",
+      "data science",
+      "power bi",
+      "python"
+    ]
+  },
+  "outlook": {
+    "label": "Competitive",
+    "reason": "The competitive outlook is driven by about 126 estimated openings, top 5 employers holding 20%, and 58% posted in the last 14 days."
+  },
+  "run_notes": {
+    "questions_and_answers": [],
+    "postings_analysed": 50,
+    "retries_used": 0,
+    "search_history": [
+      {
+        "attempt": 1,
+        "change": "initial search",
+        "queries": [
+          {
+            "what": "Data Analyst",
+            "pages": 1
+          },
+          {
+            "what": "Business Data Analyst",
+            "pages": 1
+          },
+          {
+            "what": "Data Analytics Specialist",
+            "pages": 1
+          }
+        ],
+        "where": "Bangalore",
+        "max_days_old": 45,
+        "api_total": 247,
+        "raw": 111,
+        "unique": 98,
+        "relevant": 50
+      }
+    ],
+    "assumptions": [],
+    "errors": []
+  },
+  "stats": {
+    "demand": {
+      "relevant": 50,
+      "last_14_days_pct": 58,
+      "older_30_days_pct": 16,
+      "top_employers": [
+        {
+          "company": "Eurofins GSC IT DC",
+          "count": 3
+        },
+        {
+          "company": "Smiths Detection",
+          "count": 2
+        },
+        {
+          "company": "Target",
+          "count": 2
+        },
+        {
+          "company": "HyrHub",
+          "count": 2
+        },
+        {
+          "company": "Rentomojo",
+          "count": 1
+        }
+      ],
+      "top5_share_pct": 20,
+      "estimated_openings": 126
+    },
+    "salary": {
+      "currency": "INR",
+      "period": "annual",
+      "n": 7,
+      "p25": 1000000,
+      "median": 1100000,
+      "p75": 1525000,
+      "disclosed_pct": 14,
+      "outliers_removed": 0,
+      "note": ""
+    },
+    "skills": {
+      "postings_analysed": 50,
+      "postings_with_skills": 19,
+      "top": [
+        {
+          "skill": "sql",
+          "count": 6,
+          "pct": 12
+        },
+        {
+          "skill": "ai",
+          "count": 2,
+          "pct": 4
+        },
+        {
+          "skill": "data science",
+          "count": 2,
+          "pct": 4
+        },
+        {
+          "skill": "power bi",
+          "count": 2,
+          "pct": 4
+        },
+        {
+          "skill": "python",
+          "count": 2,
+          "pct": 4
+        },
+        {
+          "skill": "artificial intelligence",
+          "count": 1,
+          "pct": 2
+        },
+        {
+          "skill": "automation",
+          "count": 1,
+          "pct": 2
+        },
+        {
+          "skill": "azure",
+          "count": 1,
+          "pct": 2
+        },
+        {
+          "skill": "credit risk",
+          "count": 1,
+          "pct": 2
+        },
+        {
+          "skill": "dashboard development",
+          "count": 1,
+          "pct": 2
+        }
+      ]
+    },
+    "api_total_count": 247,
+    "searched_location": "Bangalore",
+    "broadened": false,
+    "confidence": {
+      "demand": "High",
+      "salary": "Low",
+      "skills": "Low"
+    },
+    "outlook": {
+      "label": "Competitive",
+      "signals": [
+        "about 126 estimated openings",
+        "top 5 employers hold 20%",
+        "58% posted in the last 14 days"
+      ]
+    }
+  }
+}
