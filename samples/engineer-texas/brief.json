@@ -1,20 +1,20 @@
 {
-  "summary": "Hiring a Software Engineer in Texas involves navigating a market with about 4,633 estimated openings and a median salary of $188,000 USD annually. With 67% of postings appearing in the last 14 days, the recent hiring pace is brisk. Pay ranges from a middle half of salaries between $147,500 USD and $200,000 USD.",
+  "summary": "58 relevant postings were analysed. Median disclosed annual pay is 188,000 USD (n=5).",
   "insights": [
     {
       "dimension": "demand",
-      "finding": "There are about 4,633 estimated openings, with 67% posted in the last 14 days and 12% in the older 30 days period out of 51 relevant postings. Top employers include DataAnnotation with 5, Judge Group, Inc. with 4, Charles Schwab with 4, Jobot with 3, and Robert Half with 3, leading to a top 5 share of 37%.",
+      "finding": "58 relevant postings were analysed.",
       "confidence": "High",
-      "n_postings": 51,
+      "n_postings": 58,
       "evidence": [
+        "https://www.adzuna.com/land/ad/6003274140?se=VnYnqq338RGTMsiKHBEEOA&utm_medium=api&v=2842A42E55B113B1D7959D1C072664847449DC04",
         "https://www.adzuna.com/land/ad/6002497719?se=lP93s1D38RGtX7yeciEipw&utm_medium=api&v=63AE89B7F90ECC89A7F92DD842272DF56F9BB467",
-        "https://www.adzuna.com/land/ad/6002259707?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&v=1AEA66ED43FFF247A7D5022EA9DD7EE85BB60E02",
-        "https://www.adzuna.com/land/ad/6000488072?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&v=40E9BD1EAE3B979290E007C69562293A1CB1508A"
+        "https://www.adzuna.com/land/ad/6002259707?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&v=1AEA66ED43FFF247A7D5022EA9DD7EE85BB60E02"
       ]
     },
     {
       "dimension": "salary",
-      "finding": "Based on 5 salary data points, the median salary is $188,000 USD annually, with the middle half of salaries ranging from $147,500 USD to $200,000 USD. The salary was disclosed in 10% of postings.",
+      "finding": "Median disclosed annual pay is 188,000 USD (n=5).",
       "confidence": "Low",
       "n_postings": 5,
       "evidence": [
@@ -25,9 +25,9 @@
     },
     {
       "dimension": "skills",
-      "finding": "Out of 51 postings analysed, 30 included skills. Indicative skills include DevOps at 10%, Machine Learning at 10%, C++ at 8%, Java at 8%, and Linux at 8%.",
-      "confidence": "Low",
-      "n_postings": 30,
+      "finding": "Most mentioned skills: DevOps, Machine Learning, C++, Linux, C.",
+      "confidence": "Medium",
+      "n_postings": 38,
       "evidence": [
         "https://www.adzuna.com/land/ad/5977898917?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&v=49B637D24293C182A2EABF70F422D0AB24777F0B",
         "https://www.adzuna.com/land/ad/5977580773?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&v=5FB7DA9BF3B2FD7ED5F9B9721F92BB6F92B639E4",
@@ -42,26 +42,26 @@
       "DevOps",
       "Machine Learning",
       "C++",
-      "Java",
-      "Linux"
+      "Linux",
+      "C"
     ]
   },
   "outlook": {
     "label": "Competitive",
-    "reason": "The outlook is competitive due to about 4,633 estimated openings, top 5 employers holding 37%, and 67% posted in the last 14 days."
+    "reason": "about 3754 estimated openings; top 5 employers hold 43%; 60% posted in the last 14 days"
   },
   "run_notes": {
     "questions_and_answers": [
       {
-        "question": "What specific type of engineering role are you looking for, such as Software Engineer, Mechanical Engineer, or Civil Engineer?",
-        "answer": "software Engineers"
+        "question": "What specific type of engineering role are you looking for, such as Software, Mechanical, or Civil Engineer?",
+        "answer": "software engineer"
       },
       {
-        "question": "Do you want to search the entire state of Texas, or a specific city like Austin or Houston?",
+        "question": "Could you specify a city or region in Texas, or would you like to search the entire state?",
         "answer": "all of Texas"
       }
     ],
-    "postings_analysed": 51,
+    "postings_analysed": 58,
     "retries_used": 0,
     "search_history": [
       {
@@ -75,41 +75,43 @@
           {
             "what": "Software Developer",
             "pages": 1
+          },
+          {
+            "what": "SWE",
+            "pages": 1
           }
         ],
         "where": "Texas",
         "max_days_old": 45,
         "api_total": 5178,
-        "raw": 100,
-        "unique": 57,
-        "relevant": 51
+        "raw": 139,
+        "unique": 80,
+        "relevant": 58
       }
     ],
     "assumptions": [
-      "Added planned titles the model did not search: ['Software Developer'].",
       "Pay uses employer-disclosed figures only, annualised; a repeated figure from one employer counts once.",
       "The same ad reposted across cities is counted once.",
       "Skills come from shortened job descriptions.",
-      "No seniority was requested, so all levels are included."
+      "No seniority was requested, so all levels are included.",
+      "Caution: DataAnnotation accounts for 12 of the postings, which can skew the findings."
     ],
-    "errors": []
+    "errors": [
+      "Brief wording built in code (GoogleAPIError)."
+    ]
   },
   "stats": {
     "demand": {
-      "relevant": 51,
-      "last_14_days_pct": 67,
-      "older_30_days_pct": 12,
+      "relevant": 58,
+      "last_14_days_pct": 60,
+      "older_30_days_pct": 10,
       "top_employers": [
         {
           "company": "DataAnnotation",
-          "count": 5
+          "count": 12
         },
         {
           "company": "Judge Group, Inc.",
-          "count": 4
-        },
-        {
-          "company": "Charles Schwab",
           "count": 4
         },
         {
@@ -119,10 +121,14 @@
         {
           "company": "Robert Half",
           "count": 3
+        },
+        {
+          "company": "Oracle Corporation",
+          "count": 3
         }
       ],
-      "top5_share_pct": 37,
-      "estimated_openings": 4633
+      "top5_share_pct": 43,
+      "estimated_openings": 3754
     },
     "salary": {
       "currency": "USD",
@@ -131,63 +137,63 @@
       "p25": 147500,
       "median": 188000,
       "p75": 200000,
-      "disclosed_pct": 10,
+      "disclosed_pct": 9,
       "outliers_removed": 0,
       "note": ""
     },
     "skills": {
-      "postings_analysed": 51,
-      "postings_with_skills": 30,
+      "postings_analysed": 58,
+      "postings_with_skills": 38,
       "top": [
         {
           "skill": "DevOps",
-          "count": 5,
-          "pct": 10
+          "count": 12,
+          "pct": 21
         },
         {
           "skill": "Machine Learning",
-          "count": 5,
-          "pct": 10
+          "count": 12,
+          "pct": 21
         },
         {
           "skill": "C++",
           "count": 4,
-          "pct": 8
-        },
-        {
-          "skill": "Java",
-          "count": 4,
-          "pct": 8
+          "pct": 7
         },
         {
           "skill": "Linux",
           "count": 4,
-          "pct": 8
+          "pct": 7
         },
         {
           "skill": "C",
           "count": 3,
-          "pct": 6
-        },
-        {
-          "skill": "C#",
-          "count": 2,
-          "pct": 4
+          "pct": 5
         },
         {
           "skill": "Dbt",
           "count": 2,
-          "pct": 4
+          "pct": 3
+        },
+        {
+          "skill": "Embedded Software",
+          "count": 2,
+          "pct": 3
+        },
+        {
+          "skill": "Firmware",
+          "count": 2,
+          "pct": 3
         },
         {
           "skill": "Git",
           "count": 2,
-          "pct": 4
+          "pct": 3
         },
         {
-          "skill": "JavaScript",
+          "skill": "Java",
           "count": 2,
-          "pct": 4
+          "pct": 3
         }
       ]
     },
@@ -197,14 +203,14 @@
     "confidence": {
       "demand": "High",
       "salary": "Low",
-      "skills": "Low"
+      "skills": "Medium"
     },
     "outlook": {
       "label": "Competitive",
       "signals": [
-        "about 4633 estimated openings",
-        "top 5 employers hold 37%",
-        "67% posted in the last 14 days"
+        "about 3754 estimated openings",
+        "top 5 employers hold 43%",
+        "60% posted in the last 14 days"
       ]
     }
   }
