@@ -1,4 +1,5 @@
 """Parallel skill extraction with Send, then all statistics in Python."""
+from langgraph.graph import END
 from langgraph.types import Send
 
 from scout.config import settings
@@ -14,13 +15,16 @@ from scout.state import ScoutState
 
 
 def dispatch(state: ScoutState):
-    """Broaden, or send one extraction task per batch of postings."""
+    """Broaden, stop on an API failure, or send one extraction task per batch."""
     if route_after_filter(state) == "broaden":
         return "broaden"
     postings = state.get("postings", [])
     size = settings.batch_size
     batches = [postings[i : i + size] for i in range(0, len(postings), size)]
     if not batches:
+        # Nothing found because the API failed is not a market finding.
+        if any(e.startswith("Search ") for e in state.get("errors", [])):
+            return END
         return "compute_stats"
     return [Send("extract_skills", {"number": n, "postings": b}) for n, b in enumerate(batches, 1)]
 

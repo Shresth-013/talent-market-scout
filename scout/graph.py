@@ -30,7 +30,7 @@ def build_graph():
     builder.add_edge("approve_plan", "fetch")
     builder.add_edge("fetch", "filter_dedupe")
     builder.add_conditional_edges(
-        "filter_dedupe", dispatch, ["broaden", "extract_skills", "compute_stats"]
+        "filter_dedupe", dispatch, ["broaden", "extract_skills", "compute_stats", END]
     )
     builder.add_edge("broaden", "fetch")
     builder.add_edge("extract_skills", "compute_stats")
