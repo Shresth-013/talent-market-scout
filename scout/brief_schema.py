@@ -5,7 +5,8 @@ from pydantic import BaseModel, Field
 
 
 class BriefText(BaseModel):
-    """Only the wording comes from the LLM."""
+    """Only the wording comes from the LLM.
+    Format money with international thousands separators, e.g. 950,000 and never 9,50,000."""
 
     summary: str = Field(description="2-3 sentences on the market for this role and location")
     demand_finding: str
