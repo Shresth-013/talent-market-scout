@@ -3,7 +3,7 @@
 A human-in-the-loop LangGraph agent that turns a hiring request such as `Data Analyst, Bangalore`
 into an evidence-backed market brief: demand, pay, skills and how hard the role is to hire.
 
-**Live demo:** https://talent-market-scout013.streamlit.app/
+**Live demo:** https://talent-market-scout013.streamlit.app/ · **Write-up:** [WRITEUP.md](WRITEUP.md)
 
 ## Try it
 Type a request, or click one of the example buttons. If the agent asks a question, copy an answer
@@ -43,8 +43,12 @@ flowchart TD
 - **Clarify:** 1-3 questions via `interrupt()`, at most two rounds, then a stated assumption.
 - **Plan approval:** a second pause to edit titles, location, date range or target.
 - **Fetch:** the model calls the Adzuna `@tool`; code guarantees every approved title is searched.
+- **Dedupe and relevance:** duplicates, reposts across cities and company-name variants are merged,
+  then the model removes off-target postings.
 - **Broaden:** fewer than 15 relevant postings triggers at most two retries
   (first longer date range and more titles, then whole country and no seniority words).
+- **Skills:** extracted in parallel batches with `Send`, counted once per posting, variants merged.
+- **Brief:** the model writes the wording only; Python supplies counts, tags, salary band and links.
 
 ## Web UI
 - Live progress as each graph node finishes, including broaden loops.
@@ -78,18 +82,28 @@ python run_cli.py "Data Analyst, Bangalore" --auto     # skip plan approval
 python run_cli.py "Engineer, Texas" --save=samples/x   # save JSON, Markdown, questions
 python -m unittest discover -s tests                   # offline tests
 ```
-Sample outputs are in [`samples/`](samples/).
+Sample outputs are in [`samples/`](samples/): a clear request and an ambiguous one.
 
 ## Confidence and outlook rules
-| Insight | High | Medium | Otherwise |
-|---|---|---|---|
-| Demand | 50+ postings, not broadened | 15+ postings | Low |
-| Salary | 30+ figures, 30%+ disclose, not broadened | 10+ figures | Low |
-| Skills | 50+ postings with skills, top skill 30%+, not broadened | 15+ with skills, top skill 20%+ | Low |
+These thresholds are judgement calls, not statistical guarantees, and are easy to tune in
+`scout/logic/`.
+
+| Insight | High | Medium | Otherwise | Why |
+|---|---|---|---|---|
+| Demand | 50+ postings, not broadened | 15+ postings | Low | 50 is a full results page; 15 is also the broadening trigger |
+| Salary | 30+ figures, 30%+ disclose, not broadened | 10+ figures | Low | Under 10 figures, one posting moves the quartiles |
+| Skills | 50+ postings with skills, top skill 30%+, not broadened | 15+ with skills, top skill 20%+ | Low | A large sample means little if no skill recurs |
+
+A broadened search is never High.
 
 **Outlook** (first match wins): *Hard to fill* if fewer than 15 relevant postings, or 40%+ are older
 than 30 days. *Competitive* if estimated openings are 100+ and either the top 5 employers hold under
 40% or 50%+ were posted in the last 14 days. Otherwise *Favourable*.
+
+## Testing
+- Offline unit tests: salary normalisation, skill merging, demand and outlook rules, deduplication.
+- End-to-end checks: clear, ambiguous and vague requests; a niche role; a 300-posting search;
+  an invalid Gemini key; an invalid Adzuna key.
 
 ## Robustness
 - Adzuna: retries with backoff on timeouts, 429 and 5xx; responses cached for 24 hours.
@@ -97,18 +111,14 @@ than 30 days. *Competitive* if estimated openings are 100+ and either the top 5 
 - Gemini: paced requests, retries, then a lighter fallback model.
 - If the models are unavailable, later steps use simple code fallbacks, or the run stops with a
   clear message.
+- Salary uses employer-disclosed figures only (Adzuna's predictions are ignored), annualised, with
+  a repeated figure from one employer counted once.
 
 ## Known limitations
-- Adzuna descriptions are cut to about 500 characters, so skills are under-counted.
 - Few employers disclose pay, so salary figures often rest on a small sample.
-- "Estimated openings" is a rough scaling of one search total by the relevance rate.
 - The outlook measures demand only. There is no data on candidate supply.
-- The validator proves a number or link exists in the data, not that it is used correctly.
 - Evidence links are examples, not every posting behind a finding.
-- Recruiters and task platforms can appear as top employers.
 - Skill and company name variants outside the built-in rules are counted separately.
 - Hourly and monthly pay are inferred from the size of the figure; daily rates would be misread.
 - Currency conversion uses static rates (USD, INR, GBP, EUR only).
 - Remote roles are searched country-wide, without a remote filter.
-- Paused runs live in memory and are lost on restart.
-- The live demo shares one free API quota, so heavy use can slow or stop runs.
