@@ -1,9 +1,16 @@
 """Remove repeated job postings, including one ad reposted across cities."""
 import re
 
+LEGAL_SUFFIXES = r"\b(inc|llc|ltd|limited|pvt|private|corp|corporation)\b"
+
 
 def _norm(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+
+
+def company_key(name: str) -> str:
+    """'ATTAINX' and 'Attainx Inc.' give the same key."""
+    return " ".join(re.sub(LEGAL_SUFFIXES, " ", _norm(name)).split())
 
 
 def _ad_text(posting: dict) -> str:
@@ -15,8 +22,9 @@ def _ad_text(posting: dict) -> str:
 
 def dedupe(postings: list[dict]) -> list[dict]:
     seen_ids, seen_places, seen_ads, unique = set(), set(), set(), []
+    names = {}  # company key -> first spelling seen
     for p in postings:
-        title, company = _norm(p["title"]), _norm(p["company"])
+        title, company = _norm(p["title"]), company_key(p["company"])
         text = _ad_text(p)
         # Without a company name, use the description so different jobs are not merged.
         place = (title, company or text, _norm(p["location"]))
@@ -27,5 +35,7 @@ def dedupe(postings: list[dict]) -> list[dict]:
         seen_places.add(place)
         if ad:
             seen_ads.add(ad)
+        if company:
+            p = {**p, "company": names.setdefault(company, p["company"])}
         unique.append(p)
     return unique

@@ -29,14 +29,12 @@ def _model_queries(plan: dict, country: str) -> list[dict]:
 
 
 def _build_queries(plan: dict, calls: list[dict]) -> tuple[list[dict], list[str]]:
-    """Every approved title is searched. The model sets page counts and may add titles."""
-    max_pages = min(math.ceil(plan["target_count"] / PAGE_SIZE), MAX_PAGES)
+    """Every approved title is searched with enough pages to reach the target."""
     proposed = {}
     for args in calls:
         what = str(args.get("what", "")).strip()
         if what:
-            pages = int(args.get("pages") or 1)
-            proposed[what.lower()] = {"what": what, "pages": min(max(pages, 1), max_pages)}
+            proposed[what.lower()] = {"what": what, "pages": int(args.get("pages") or 1)}
 
     skipped = [t for t in plan["title_variants"] if t.lower() not in proposed]
     queries = {
@@ -44,9 +42,15 @@ def _build_queries(plan: dict, calls: list[dict]) -> tuple[list[dict], list[str]
     }
     for key, query in proposed.items():
         queries.setdefault(key, query)
+    selected = list(queries.values())[:MAX_CALLS]
+
+    max_pages = min(math.ceil(plan["target_count"] / PAGE_SIZE), MAX_PAGES)
+    min_pages = math.ceil(plan["target_count"] / PAGE_SIZE / len(selected))
+    for query in selected:
+        query["pages"] = min(max(query["pages"], min_pages), max_pages)
 
     notes = [f"Added planned titles the model did not search: {skipped}."] if skipped else []
-    return list(queries.values())[:MAX_CALLS], notes
+    return selected, notes
 
 
 def fetch(state: ScoutState) -> dict:
