@@ -3,6 +3,23 @@
 A human-in-the-loop LangGraph agent that turns a hiring request such as `Data Analyst, Bangalore`
 into an evidence-backed market brief: demand, pay, skills and how hard the role is to hire.
 
+**Live demo:** https://talent-market-scout013.streamlit.app/
+
+## Try it
+Type a request, or click one of the example buttons. If the agent asks a question, copy an answer
+from this table. Question wording can vary between runs.
+
+| Request | If asked | Then | What it shows |
+|---|---|---|---|
+| `Data Analyst, Bangalore` | Usually nothing | Approve the plan | A clear request goes straight to planning |
+| `Engineer, Texas` | Type of engineer: `Software engineer` · City or state: `All of Texas` | Approve the plan | The clarifying pause and resume |
+| `Manager, Pune` | Type of manager: `Marketing manager` | Approve the plan | A vague role |
+| `Engineer, Texas` | Answer `not sure` every time | Approve the plan | At most two rounds, then a stated assumption |
+| `Rust Compiler Engineer, Shimla` | Usually nothing | Approve the plan | Broadened searches and a thin-data warning |
+
+At the plan step, **Approve and search** works without changes. A run can take a few minutes on the
+free model tier. If the app is asleep, wake it and wait for it to load.
+
 **Design rule:** Python computes every number. The LLM parses, filters, extracts and writes, and a
 validator checks its numbers and links against the data.
 
@@ -17,6 +34,7 @@ flowchart TD
   filter_dedupe -- too few, retries left --> broaden --> fetch
   filter_dedupe -- Send one task per batch --> extract_skills --> compute_stats
   filter_dedupe -- no postings --> compute_stats
+  filter_dedupe -- jobs API failed --> E
   compute_stats --> write_brief --> validate
   validate -- unverified values --> write_brief
   validate -- ok --> E
@@ -75,6 +93,7 @@ than 30 days. *Competitive* if estimated openings are 100+ and either the top 5 
 
 ## Robustness
 - Adzuna: retries with backoff on timeouts, 429 and 5xx; responses cached for 24 hours.
+- A failed jobs search is reported as an error, not as an empty market.
 - Gemini: paced requests, retries, then a lighter fallback model.
 - If the models are unavailable, later steps use simple code fallbacks, or the run stops with a
   clear message.
@@ -92,3 +111,4 @@ than 30 days. *Competitive* if estimated openings are 100+ and either the top 5 
 - Currency conversion uses static rates (USD, INR, GBP, EUR only).
 - Remote roles are searched country-wide, without a remote filter.
 - Paused runs live in memory and are lost on restart.
+- The live demo shares one free API quota, so heavy use can slow or stop runs.
