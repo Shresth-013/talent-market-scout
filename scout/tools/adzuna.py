@@ -1,6 +1,7 @@
 """Adzuna job search exposed as a LangChain tool, with retries and a disk cache."""
 import hashlib
 import json
+import re
 import time
 from pathlib import Path
 
@@ -61,6 +62,11 @@ def _get_page(country: str, page: int, params: dict) -> dict:
     return data
 
 
+def _public_url(url: str) -> str:
+    """Remove the tracking parameter that identifies our API account."""
+    return re.sub(r"utm_source=[^&]*&?", "", url).rstrip("?&")
+
+
 def _clean(item: dict) -> dict:
     """Keep only the fields we use."""
     return {
@@ -69,7 +75,7 @@ def _clean(item: dict) -> dict:
         "company": (item.get("company") or {}).get("display_name", ""),
         "location": (item.get("location") or {}).get("display_name", ""),
         "description": item.get("description", ""),
-        "url": item.get("redirect_url", ""),
+        "url": _public_url(item.get("redirect_url", "")),
         "created": item.get("created", ""),
         "salary_min": item.get("salary_min"),
         "salary_max": item.get("salary_max"),

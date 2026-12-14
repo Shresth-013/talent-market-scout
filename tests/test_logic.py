@@ -7,8 +7,11 @@ from scout.logic.salary import salary_stats
 from scout.logic.skills import skill_stats
 
 
-def pay(amount, predicted=False):
-    return {"salary_min": amount, "salary_max": amount, "salary_is_predicted": predicted}
+def pay(amount, predicted=False, company=""):
+    return {
+        "salary_min": amount, "salary_max": amount,
+        "salary_is_predicted": predicted, "company": company,
+    }
 
 
 class LogicTests(unittest.TestCase):
@@ -23,9 +26,13 @@ class LogicTests(unittest.TestCase):
         stats = salary_stats([pay(None), pay(900_000, predicted=True)], "in")
         self.assertEqual((stats["n"], stats["median"], stats["disclosed_pct"]), (0, None, 0))
 
+    def test_one_employer_repeating_a_figure_counts_once(self):
+        stats = salary_stats([pay(170_000, company="A")] * 10 + [pay(100_000, company="B")], "us")
+        self.assertEqual((stats["n"], stats["median"]), (2, 135_000))
+
     def test_skill_variants_count_once(self):
         stats = skill_stats([["Postgres", "PostgreSQL"], ["JS"]])
-        self.assertEqual(stats["top"][1], {"skill": "postgresql", "count": 1, "pct": 50})
+        self.assertEqual(stats["top"][1], {"skill": "PostgreSQL", "count": 1, "pct": 50})
 
     def test_no_postings(self):
         self.assertEqual(hiring_outlook(demand_stats([]))["label"], "Hard to fill")

@@ -1,41 +1,46 @@
-# Talent Market Brief: software engineer (Texas)
+# Talent Market Brief: software Engineer (Texas)
 
 ## Summary
-The customer success manager market in Texas features about 4589 estimated openings with 57% posted in the last 14 days. Top employers hold 56% of the share, and the sample size for disclosed salaries is 14.
+Hiring a Software Engineer in Texas involves navigating a market with about 4,633 estimated openings and a median salary of $188,000 USD annually. With 67% of postings appearing in the last 14 days, the recent hiring pace is brisk. Pay ranges from a middle half of salaries between $147,500 USD and $200,000 USD.
 
 ## Hiring outlook
-**Competitive**: The market is competitive due to about 4589 estimated openings, top 5 employers holding 56%, and 57% posted in the last 14 days.
+**Competitive**: The outlook is competitive due to about 4,633 estimated openings, top 5 employers holding 37%, and 67% posted in the last 14 days.
 
 ## Insights
-### Demand (High confidence, n=109)
-There are 109 relevant postings, with 57% posted in the last 14 days and 12% older than 30 days. Top employers include DataAnnotation with 39, Housecall Pro with 6, Maximus Inc. with 6, Revature with 5, and ATTAINX with 5, giving a top 5 share of 56%. There are a rough estimate of 4589 estimated openings.
-Evidence: [1](https://www.adzuna.com/land/ad/6002939502?se=tMSVtVD38RGtX7yeciEipw&utm_medium=api&utm_source=d455d5a2&v=009772F884299EAD0CA66D69BAAC710CD52C6BF3), [2](https://www.adzuna.com/land/ad/6002801017?se=tMSVtVD38RGtX7yeciEipw&utm_medium=api&utm_source=d455d5a2&v=B3FE236D53221850D086E2B26AF63CC72AAA1BC3), [3](https://www.adzuna.com/land/ad/6002800831?se=tMSVtVD38RGtX7yeciEipw&utm_medium=api&utm_source=d455d5a2&v=AF01314E2DA1D1520FD3DF2D0002F73BE333FD81)
+### Demand (High confidence, n=51)
+There are about 4,633 estimated openings, with 67% posted in the last 14 days and 12% in the older 30 days period out of 51 relevant postings. Top employers include DataAnnotation with 5, Judge Group, Inc. with 4, Charles Schwab with 4, Jobot with 3, and Robert Half with 3, leading to a top 5 share of 37%.
+Evidence: [1](https://www.adzuna.com/land/ad/6002497719?se=lP93s1D38RGtX7yeciEipw&utm_medium=api&v=63AE89B7F90ECC89A7F92DD842272DF56F9BB467), [2](https://www.adzuna.com/land/ad/6002259707?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&v=1AEA66ED43FFF247A7D5022EA9DD7EE85BB60E02), [3](https://www.adzuna.com/land/ad/6000488072?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&v=40E9BD1EAE3B979290E007C69562293A1CB1508A)
 
-### Salary (Medium confidence, n=14)
-Salaries are in USD on an annual basis with 16% disclosed and 3 outliers removed, showing a p25 of 170000, median of 170000, and p75 of 170000 based on n of 14.
-Evidence: [1](https://www.adzuna.com/land/ad/5996272986?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&utm_source=d455d5a2&v=D0751045F091DA8EF7357088E0270AE12E888FC6), [2](https://www.adzuna.com/land/ad/5996272974?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&utm_source=d455d5a2&v=96E9191A544DCEB7979027C4FDFF5A0AE27FFAC3), [3](https://www.adzuna.com/land/ad/5996272924?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&utm_source=d455d5a2&v=A18AE50084588ED36079498DADB5866CC11AF90C)
+### Salary (Low confidence, n=5)
+Based on 5 salary data points, the median salary is $188,000 USD annually, with the middle half of salaries ranging from $147,500 USD to $200,000 USD. The salary was disclosed in 10% of postings.
+Evidence: [1](https://www.adzuna.com/land/ad/5996272986?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&v=D0751045F091DA8EF7357088E0270AE12E888FC6), [2](https://www.adzuna.com/land/ad/5996272924?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&v=A18AE50084588ED36079498DADB5866CC11AF90C), [3](https://www.adzuna.com/land/ad/5975947797?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&v=552896D87FD9D60CFF2150A35E2C623E5F495EBB)
 
-### Skills (High confidence, n=77)
-Based on 109 postings analysed and 77 postings with skills, indicative top skills include back-end at 38%, front-end at 38%, devops at 36%, full-stack at 36%, and machine learning at 36%.
-Evidence: [1](https://www.adzuna.com/land/ad/5977898917?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&utm_source=d455d5a2&v=49B637D24293C182A2EABF70F422D0AB24777F0B), [2](https://www.adzuna.com/land/ad/5977580773?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&utm_source=d455d5a2&v=5FB7DA9BF3B2FD7ED5F9B9721F92BB6F92B639E4), [3](https://www.adzuna.com/land/ad/5979338757?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&utm_source=d455d5a2&v=0FA655473513E0BA5C544B6DF43EFE7B1E51E10B)
+### Skills (Low confidence, n=30)
+Out of 51 postings analysed, 30 included skills. Indicative skills include DevOps at 10%, Machine Learning at 10%, C++ at 8%, Java at 8%, and Linux at 8%.
+Evidence: [1](https://www.adzuna.com/land/ad/5977898917?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&v=49B637D24293C182A2EABF70F422D0AB24777F0B), [2](https://www.adzuna.com/land/ad/5977580773?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&v=5FB7DA9BF3B2FD7ED5F9B9721F92BB6F92B639E4), [3](https://www.adzuna.com/land/ad/5979125278?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&v=D9459CDEC2A6857F474E5B05BD337DDF9E07B3BC)
 
 ## Recommendations
-- Job title: Customer Success Manager
-- Salary band: USD 170,000 to 170,000 per year (median 170,000, n=14)
-- Lead the job description with: back-end, front-end, devops, full-stack, machine learning
+- Job title: Software Engineer
+- Salary band: USD 147,500 to 200,000 per year (n=5)
+- Lead the job description with: DevOps, Machine Learning, C++, Java, Linux
 
 ## Key numbers
-- Relevant postings analysed: 109
-- Estimated openings (rough): 4589
-- Posted in last 14 days: 57%
+- Relevant postings analysed: 51
+- Estimated openings (rough): 4633
+- Posted in last 14 days: 67%
 - Older than 30 days: 12%
-- Top employers: DataAnnotation (39), Housecall Pro (6), Maximus Inc. (6), Revature (5), ATTAINX (5)
-- Annual pay: USD 170,000 median, 170,000 to 170,000 (middle 50%), n=14
-- Postings disclosing pay: 16%
-- Skills (postings mentioning): back-end 41 (38%), front-end 41 (38%), devops 39 (36%), full-stack 39 (36%), machine learning 39 (36%), ai 8 (7%), ai development 8 (7%), java 5 (5%)
+- Top employers: DataAnnotation (5), Judge Group, Inc. (4), Charles Schwab (4), Jobot (3), Robert Half (3)
+- Annual pay: USD 188,000 median, 147,500 to 200,000 (middle 50%), n=5
+- Postings disclosing pay: 10%
+- Skills (postings mentioning): DevOps 5 (10%), Machine Learning 5 (10%), C++ 4 (8%), Java 4 (8%), Linux 4 (8%), C 3 (6%), C# 2 (4%), Dbt 2 (4%)
 
 ## Run notes
 - Broadened searches used: 0
-- Attempt 1 (initial search): Texas, 45 days, raw 150, unique 123, relevant 109
-- Asked: What specific type of engineering role are you looking for, such as Software, Mechanical, or Civil Engineer? Answer: software engineer
-- Asked: Could you specify a city or region in Texas, or would you like to search the entire state? Answer: all of Texas
+- Attempt 1 (initial search): Texas, 45 days, raw 100, unique 57, relevant 51
+- Asked: What specific type of engineering role are you looking for, such as Software Engineer, Mechanical Engineer, or Civil Engineer? Answer: software Engineers
+- Asked: Do you want to search the entire state of Texas, or a specific city like Austin or Houston? Answer: all of Texas
+- Note: Added planned titles the model did not search: ['Software Developer'].
+- Note: Pay uses employer-disclosed figures only, annualised; a repeated figure from one employer counts once.
+- Note: The same ad reposted across cities is counted once.
+- Note: Skills come from shortened job descriptions.
+- Note: No seniority was requested, so all levels are included.

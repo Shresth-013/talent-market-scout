@@ -1,4 +1,4 @@
-"""Remove repeated job postings."""
+"""Remove repeated job postings, including one ad reposted across cities."""
 import re
 
 
@@ -6,16 +6,26 @@ def _norm(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
 
 
+def _ad_text(posting: dict) -> str:
+    """Start of the description with the location's words removed."""
+    places = set(_norm(posting["location"]).split())
+    words = [w for w in _norm(posting["description"]).split() if w not in places]
+    return " ".join(words[:30])
+
+
 def dedupe(postings: list[dict]) -> list[dict]:
-    """Drop postings with a seen id, or the same title, company and location."""
-    seen_ids, seen_keys, unique = set(), set(), []
+    seen_ids, seen_places, seen_ads, unique = set(), set(), set(), []
     for p in postings:
+        title, company = _norm(p["title"]), _norm(p["company"])
+        text = _ad_text(p)
         # Without a company name, use the description so different jobs are not merged.
-        employer = p["company"] or p["description"][:100]
-        key = (_norm(p["title"]), _norm(employer), _norm(p["location"]))
-        if p["id"] in seen_ids or key in seen_keys:
+        place = (title, company or text, _norm(p["location"]))
+        ad = (title, company, text) if company and text else None
+        if p["id"] in seen_ids or place in seen_places or ad in seen_ads:
             continue
         seen_ids.add(p["id"])
-        seen_keys.add(key)
+        seen_places.add(place)
+        if ad:
+            seen_ads.add(ad)
         unique.append(p)
     return unique

@@ -1,67 +1,67 @@
 {
-  "summary": "The customer success manager market in Texas features about 4589 estimated openings with 57% posted in the last 14 days. Top employers hold 56% of the share, and the sample size for disclosed salaries is 14.",
+  "summary": "Hiring a Software Engineer in Texas involves navigating a market with about 4,633 estimated openings and a median salary of $188,000 USD annually. With 67% of postings appearing in the last 14 days, the recent hiring pace is brisk. Pay ranges from a middle half of salaries between $147,500 USD and $200,000 USD.",
   "insights": [
     {
       "dimension": "demand",
-      "finding": "There are 109 relevant postings, with 57% posted in the last 14 days and 12% older than 30 days. Top employers include DataAnnotation with 39, Housecall Pro with 6, Maximus Inc. with 6, Revature with 5, and ATTAINX with 5, giving a top 5 share of 56%. There are a rough estimate of 4589 estimated openings.",
+      "finding": "There are about 4,633 estimated openings, with 67% posted in the last 14 days and 12% in the older 30 days period out of 51 relevant postings. Top employers include DataAnnotation with 5, Judge Group, Inc. with 4, Charles Schwab with 4, Jobot with 3, and Robert Half with 3, leading to a top 5 share of 37%.",
       "confidence": "High",
-      "n_postings": 109,
+      "n_postings": 51,
       "evidence": [
-        "https://www.adzuna.com/land/ad/6002939502?se=tMSVtVD38RGtX7yeciEipw&utm_medium=api&utm_source=d455d5a2&v=009772F884299EAD0CA66D69BAAC710CD52C6BF3",
-        "https://www.adzuna.com/land/ad/6002801017?se=tMSVtVD38RGtX7yeciEipw&utm_medium=api&utm_source=d455d5a2&v=B3FE236D53221850D086E2B26AF63CC72AAA1BC3",
-        "https://www.adzuna.com/land/ad/6002800831?se=tMSVtVD38RGtX7yeciEipw&utm_medium=api&utm_source=d455d5a2&v=AF01314E2DA1D1520FD3DF2D0002F73BE333FD81"
+        "https://www.adzuna.com/land/ad/6002497719?se=lP93s1D38RGtX7yeciEipw&utm_medium=api&v=63AE89B7F90ECC89A7F92DD842272DF56F9BB467",
+        "https://www.adzuna.com/land/ad/6002259707?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&v=1AEA66ED43FFF247A7D5022EA9DD7EE85BB60E02",
+        "https://www.adzuna.com/land/ad/6000488072?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&v=40E9BD1EAE3B979290E007C69562293A1CB1508A"
       ]
     },
     {
       "dimension": "salary",
-      "finding": "Salaries are in USD on an annual basis with 16% disclosed and 3 outliers removed, showing a p25 of 170000, median of 170000, and p75 of 170000 based on n of 14.",
-      "confidence": "Medium",
-      "n_postings": 14,
+      "finding": "Based on 5 salary data points, the median salary is $188,000 USD annually, with the middle half of salaries ranging from $147,500 USD to $200,000 USD. The salary was disclosed in 10% of postings.",
+      "confidence": "Low",
+      "n_postings": 5,
       "evidence": [
-        "https://www.adzuna.com/land/ad/5996272986?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&utm_source=d455d5a2&v=D0751045F091DA8EF7357088E0270AE12E888FC6",
-        "https://www.adzuna.com/land/ad/5996272974?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&utm_source=d455d5a2&v=96E9191A544DCEB7979027C4FDFF5A0AE27FFAC3",
-        "https://www.adzuna.com/land/ad/5996272924?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&utm_source=d455d5a2&v=A18AE50084588ED36079498DADB5866CC11AF90C"
+        "https://www.adzuna.com/land/ad/5996272986?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&v=D0751045F091DA8EF7357088E0270AE12E888FC6",
+        "https://www.adzuna.com/land/ad/5996272924?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&v=A18AE50084588ED36079498DADB5866CC11AF90C",
+        "https://www.adzuna.com/land/ad/5975947797?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&v=552896D87FD9D60CFF2150A35E2C623E5F495EBB"
       ]
     },
     {
       "dimension": "skills",
-      "finding": "Based on 109 postings analysed and 77 postings with skills, indicative top skills include back-end at 38%, front-end at 38%, devops at 36%, full-stack at 36%, and machine learning at 36%.",
-      "confidence": "High",
-      "n_postings": 77,
+      "finding": "Out of 51 postings analysed, 30 included skills. Indicative skills include DevOps at 10%, Machine Learning at 10%, C++ at 8%, Java at 8%, and Linux at 8%.",
+      "confidence": "Low",
+      "n_postings": 30,
       "evidence": [
-        "https://www.adzuna.com/land/ad/5977898917?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&utm_source=d455d5a2&v=49B637D24293C182A2EABF70F422D0AB24777F0B",
-        "https://www.adzuna.com/land/ad/5977580773?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&utm_source=d455d5a2&v=5FB7DA9BF3B2FD7ED5F9B9721F92BB6F92B639E4",
-        "https://www.adzuna.com/land/ad/5979338757?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&utm_source=d455d5a2&v=0FA655473513E0BA5C544B6DF43EFE7B1E51E10B"
+        "https://www.adzuna.com/land/ad/5977898917?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&v=49B637D24293C182A2EABF70F422D0AB24777F0B",
+        "https://www.adzuna.com/land/ad/5977580773?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&v=5FB7DA9BF3B2FD7ED5F9B9721F92BB6F92B639E4",
+        "https://www.adzuna.com/land/ad/5979125278?se=ROiusVD38RGtX7yeciEipw&utm_medium=api&v=D9459CDEC2A6857F474E5B05BD337DDF9E07B3BC"
       ]
     }
   ],
   "recommendations": {
-    "job_title": "Customer Success Manager",
-    "salary_band": "USD 170,000 to 170,000 per year (median 170,000, n=14)",
+    "job_title": "Software Engineer",
+    "salary_band": "USD 147,500 to 200,000 per year (n=5)",
     "top_skills": [
-      "back-end",
-      "front-end",
-      "devops",
-      "full-stack",
-      "machine learning"
+      "DevOps",
+      "Machine Learning",
+      "C++",
+      "Java",
+      "Linux"
     ]
   },
   "outlook": {
     "label": "Competitive",
-    "reason": "The market is competitive due to about 4589 estimated openings, top 5 employers holding 56%, and 57% posted in the last 14 days."
+    "reason": "The outlook is competitive due to about 4,633 estimated openings, top 5 employers holding 37%, and 67% posted in the last 14 days."
   },
   "run_notes": {
     "questions_and_answers": [
       {
-        "question": "What specific type of engineering role are you looking for, such as Software, Mechanical, or Civil Engineer?",
-        "answer": "software engineer"
+        "question": "What specific type of engineering role are you looking for, such as Software Engineer, Mechanical Engineer, or Civil Engineer?",
+        "answer": "software Engineers"
       },
       {
-        "question": "Could you specify a city or region in Texas, or would you like to search the entire state?",
+        "question": "Do you want to search the entire state of Texas, or a specific city like Austin or Houston?",
         "answer": "all of Texas"
       }
     ],
-    "postings_analysed": 109,
+    "postings_analysed": 51,
     "retries_used": 0,
     "search_history": [
       {
@@ -75,116 +75,118 @@
           {
             "what": "Software Developer",
             "pages": 1
-          },
-          {
-            "what": "Software Programmer",
-            "pages": 1
           }
         ],
         "where": "Texas",
         "max_days_old": 45,
         "api_total": 5178,
-        "raw": 150,
-        "unique": 123,
-        "relevant": 109
+        "raw": 100,
+        "unique": 57,
+        "relevant": 51
       }
     ],
-    "assumptions": [],
+    "assumptions": [
+      "Added planned titles the model did not search: ['Software Developer'].",
+      "Pay uses employer-disclosed figures only, annualised; a repeated figure from one employer counts once.",
+      "The same ad reposted across cities is counted once.",
+      "Skills come from shortened job descriptions.",
+      "No seniority was requested, so all levels are included."
+    ],
     "errors": []
   },
   "stats": {
     "demand": {
-      "relevant": 109,
-      "last_14_days_pct": 57,
+      "relevant": 51,
+      "last_14_days_pct": 67,
       "older_30_days_pct": 12,
       "top_employers": [
         {
           "company": "DataAnnotation",
-          "count": 39
-        },
-        {
-          "company": "Housecall Pro",
-          "count": 6
-        },
-        {
-          "company": "Maximus Inc.",
-          "count": 6
-        },
-        {
-          "company": "Revature",
           "count": 5
         },
         {
-          "company": "ATTAINX",
-          "count": 5
+          "company": "Judge Group, Inc.",
+          "count": 4
+        },
+        {
+          "company": "Charles Schwab",
+          "count": 4
+        },
+        {
+          "company": "Jobot",
+          "count": 3
+        },
+        {
+          "company": "Robert Half",
+          "count": 3
         }
       ],
-      "top5_share_pct": 56,
-      "estimated_openings": 4589
+      "top5_share_pct": 37,
+      "estimated_openings": 4633
     },
     "salary": {
       "currency": "USD",
       "period": "annual",
-      "n": 14,
-      "p25": 170000,
-      "median": 170000,
-      "p75": 170000,
-      "disclosed_pct": 16,
-      "outliers_removed": 3,
+      "n": 5,
+      "p25": 147500,
+      "median": 188000,
+      "p75": 200000,
+      "disclosed_pct": 10,
+      "outliers_removed": 0,
       "note": ""
     },
     "skills": {
-      "postings_analysed": 109,
-      "postings_with_skills": 77,
+      "postings_analysed": 51,
+      "postings_with_skills": 30,
       "top": [
         {
-          "skill": "back-end",
-          "count": 41,
-          "pct": 38
-        },
-        {
-          "skill": "front-end",
-          "count": 41,
-          "pct": 38
-        },
-        {
-          "skill": "devops",
-          "count": 39,
-          "pct": 36
-        },
-        {
-          "skill": "full-stack",
-          "count": 39,
-          "pct": 36
-        },
-        {
-          "skill": "machine learning",
-          "count": 39,
-          "pct": 36
-        },
-        {
-          "skill": "ai",
-          "count": 8,
-          "pct": 7
-        },
-        {
-          "skill": "ai development",
-          "count": 8,
-          "pct": 7
-        },
-        {
-          "skill": "java",
+          "skill": "DevOps",
           "count": 5,
-          "pct": 5
+          "pct": 10
         },
         {
-          "skill": "c++",
+          "skill": "Machine Learning",
+          "count": 5,
+          "pct": 10
+        },
+        {
+          "skill": "C++",
           "count": 4,
+          "pct": 8
+        },
+        {
+          "skill": "Java",
+          "count": 4,
+          "pct": 8
+        },
+        {
+          "skill": "Linux",
+          "count": 4,
+          "pct": 8
+        },
+        {
+          "skill": "C",
+          "count": 3,
+          "pct": 6
+        },
+        {
+          "skill": "C#",
+          "count": 2,
           "pct": 4
         },
         {
-          "skill": "linux",
-          "count": 4,
+          "skill": "Dbt",
+          "count": 2,
+          "pct": 4
+        },
+        {
+          "skill": "Git",
+          "count": 2,
+          "pct": 4
+        },
+        {
+          "skill": "JavaScript",
+          "count": 2,
           "pct": 4
         }
       ]
@@ -194,15 +196,15 @@
     "broadened": false,
     "confidence": {
       "demand": "High",
-      "salary": "Medium",
-      "skills": "High"
+      "salary": "Low",
+      "skills": "Low"
     },
     "outlook": {
       "label": "Competitive",
       "signals": [
-        "about 4589 estimated openings",
-        "top 5 employers hold 56%",
-        "57% posted in the last 14 days"
+        "about 4633 estimated openings",
+        "top 5 employers hold 37%",
+        "67% posted in the last 14 days"
       ]
     }
   }

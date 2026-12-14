@@ -37,10 +37,12 @@ def _disclosed(posting: dict) -> float | None:
 
 
 def _trim_outliers(values: list[float]) -> list[float]:
-    """Drop values far outside the middle half. Needs a reasonable sample."""
+    """Drop values far outside the middle half. Needs a reasonable sample and some spread."""
     if len(values) < 8:
         return values
     q1, _, q3 = quantiles(values, n=4, method="inclusive")
+    if q1 == q3:
+        return values
     spread = 1.5 * (q3 - q1)
     return [v for v in values if q1 - spread <= v <= q3 + spread]
 
@@ -56,12 +58,18 @@ def salary_stats(postings: list[dict], country: str, requested_currency: str = "
         else:
             note = f"No rate for {local} to {wanted}; shown in {local}."
 
-    values = []
-    for posting in postings:
+    values, seen, disclosed = [], set(), 0
+    for number, posting in enumerate(postings):
         amount = _disclosed(posting)
-        if amount:
+        if not amount:
+            continue
+        disclosed += 1
+        # One employer repeating one figure counts once.
+        key = (posting.get("company") or number, round(amount))
+        if key not in seen:
+            seen.add(key)
             values.append(annualise(amount, country) * rate)
-    disclosed = len(values)
+    distinct = len(values)
     values = sorted(_trim_outliers(values))
 
     p25 = mid = p75 = None
@@ -80,6 +88,6 @@ def salary_stats(postings: list[dict], country: str, requested_currency: str = "
         "median": mid,
         "p75": p75,
         "disclosed_pct": round(100 * disclosed / len(postings)) if postings else 0,
-        "outliers_removed": disclosed - len(values),
+        "outliers_removed": distinct - len(values),
         "note": note,
     }

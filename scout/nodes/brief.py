@@ -1,5 +1,6 @@
 """Write the brief from computed facts, then verify it."""
 import json
+import re
 
 from scout.brief_schema import Brief, BriefText, Insight, Outlook, Recommendations
 from scout.config import settings
@@ -9,12 +10,15 @@ from scout.logic.validator import bad_values, strip_bad_sentences
 from scout.state import ScoutState
 
 MAX_ATTEMPTS = 3  # first draft plus two rewrites
-TEXT_FIELDS = ("demand_finding", "salary_finding", "skills_finding")
 
-PROMPT = """Write a talent market brief for a customer success manager from these FACTS only.
+PROMPT = """Write a talent market brief about hiring for the role named in the FACTS.
+Use only the FACTS.
 Rules:
-- Copy numbers exactly as written, in digits. No rounding, no new calculations,
-  no "lakh", "k" or "million".
+- summary: 2-3 plain sentences covering demand, pay and how hard the role is to hire.
+- job_title: a title for the job ad for this same role.
+- Copy numbers exactly, in digits, with thousands separators for money. No rounding,
+  no new calculations, no "lakh", "k" or "million".
+- Write "middle half of salaries", never "p25" or "p75".
 - Do not include links.
 - If salary n is 0, say that no salary was disclosed. If it is below 10, say the sample is small.
 - "estimated_openings" is a rough estimate and must be called one.
@@ -48,7 +52,8 @@ def _fallback_text(state: ScoutState) -> BriefText:
     demand, salary, skills = stats["demand"], stats["salary"], stats["skills"]
     names = ", ".join(s["skill"] for s in skills["top"][:5]) or "none identified"
     pay = (
-        f"Median disclosed annual pay is {salary['median']} {salary['currency']} (n={salary['n']})."
+        f"Median disclosed annual pay is {salary['median']:,} {salary['currency']} "
+        f"(n={salary['n']})."
         if salary["n"]
         else "No salary was disclosed."
     )
@@ -63,15 +68,46 @@ def _fallback_text(state: ScoutState) -> BriefText:
     )
 
 
+def _safe_title(state: ScoutState, title: str) -> str:
+    """The suggested title must share a word with the role or a searched title."""
+    def words(text: str) -> set[str]:
+        return set(re.findall(r"[a-z]+", text.lower()))
+
+    known = words(" ".join([state["role"], *state.get("plan", {}).get("title_variants", [])]))
+    return title if words(title) & known else state["role"].title()
+
+
+def _assumptions(state: ScoutState) -> list[str]:
+    stats = state["stats"]
+    notes = [
+        "Pay uses employer-disclosed figures only, annualised; a repeated figure from one "
+        "employer counts once.",
+        "The same ad reposted across cities is counted once.",
+        "Skills come from shortened job descriptions.",
+    ]
+    if not state.get("seniority"):
+        notes.append("No seniority was requested, so all levels are included.")
+    if stats["salary"]["note"]:
+        notes.append(stats["salary"]["note"])
+    top = stats["demand"]["top_employers"]
+    if top and top[0]["count"] >= 0.2 * stats["demand"]["relevant"]:
+        notes.append(
+            f"Caution: {top[0]['company']} accounts for {top[0]['count']} of the postings, "
+            "which can skew the findings."
+        )
+    return notes
+
+
 def _evidence(state: ScoutState) -> dict[str, list[str]]:
     """Python picks the supporting postings, so links cannot be invented."""
     postings = state.get("postings", [])
     top = state["stats"]["skills"]["top"]
+    wanted = normalise(top[0]["skill"]) if top else ""
     with_skill = []
     for batch in state.get("batch_results", []):
         start = (batch["number"] - 1) * settings.batch_size
         for offset, skills in enumerate(batch["skills"]):
-            if top and top[0]["skill"] in {normalise(s) for s in skills}:
+            if wanted and wanted in {normalise(s) for s in skills}:
                 with_skill.append(postings[start + offset])
 
     paid = [
@@ -99,13 +135,12 @@ def write_brief(state: ScoutState) -> dict:
             text = _fallback_text(state)
 
     salary = stats["salary"]
-    if salary["n"]:
-        band = (
-            f"{salary['currency']} {salary['p25']:,} to {salary['p75']:,} per year "
-            f"(median {salary['median']:,}, n={salary['n']})"
-        )
-    else:
+    if not salary["n"]:
         band = "Not enough disclosed salary data"
+    else:
+        low, high = salary["p25"], salary["p75"]
+        figure = f"{low:,} to {high:,}" if low != high else f"about {low:,}"
+        band = f"{salary['currency']} {figure} per year (n={salary['n']})"
 
     evidence = _evidence(state)
     sizes = {
@@ -126,7 +161,7 @@ def write_brief(state: ScoutState) -> dict:
             for d in ("demand", "salary", "skills")
         ],
         recommendations=Recommendations(
-            job_title=text.job_title,
+            job_title=_safe_title(state, text.job_title),
             salary_band=band,
             top_skills=[s["skill"] for s in stats["skills"]["top"][:5]],
         ),
@@ -136,7 +171,7 @@ def write_brief(state: ScoutState) -> dict:
             "postings_analysed": stats["demand"]["relevant"],
             "retries_used": state.get("retry_count", 0),
             "search_history": state.get("search_history", []),
-            "assumptions": state.get("run_notes", []),
+            "assumptions": state.get("run_notes", []) + _assumptions(state),
             "errors": state.get("errors", []) + errors,
         },
     )
