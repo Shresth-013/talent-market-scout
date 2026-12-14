@@ -15,9 +15,14 @@ def plan_search(state: ScoutState) -> dict:
         location=state.get("location") or "whole country",
         country=state["country"],
     )
-    plan = structured(SearchPlan, prompt).model_dump()
-    # The location comes from the user's request, never from the model.
     notes = []
+    try:
+        plan = structured(SearchPlan, prompt).model_dump()
+    except Exception as exc:  # a simple plan is better than no run
+        plan = SearchPlan(title_variants=[state["role"]]).model_dump()
+        notes.append(f"Planner unavailable ({type(exc).__name__}); searched the role name only.")
+
+    # The location comes from the user's request, never from the model.
     if state.get("remote") == "remote":
         plan["location"] = ""
         notes.append("Remote role: searched the whole country (the jobs API has no remote filter).")
