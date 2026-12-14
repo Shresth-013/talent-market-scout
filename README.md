@@ -28,6 +28,12 @@ flowchart TD
 - **Broaden:** fewer than 15 relevant postings triggers at most two retries
   (first longer date range and more titles, then whole country and no seniority words).
 
+## Web UI
+- Live progress as each graph node finishes, including broaden loops.
+- Forms for both pauses: clarifying questions and plan approval.
+- Outlook, key metrics, recommendations and confidence-tagged insights with posting links.
+- Tabs for market charts, search history and run notes; JSON and Markdown downloads.
+
 ## Setup
 Requires Python 3.11 and free keys for
 [Gemini](https://aistudio.google.com) and [Adzuna](https://developer.adzuna.com).
@@ -42,6 +48,9 @@ Copy-Item .env.example .env   # then add your keys
 python check_setup.py
 ```
 On macOS or Linux use `python3.11 -m venv .venv`, `source .venv/bin/activate` and `cp`.
+
+Set `GEMINI_RPM` in `.env` to stay under your Gemini requests-per-minute limit (default 8).
+Large searches are therefore slower on the free tier.
 
 ## Run
 ```powershell
